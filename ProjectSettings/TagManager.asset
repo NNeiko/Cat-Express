@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags:
+  - Trash
+  - Wall
+  - truk
+  - Indikator
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - ground
+  - Water
+  - UI
+  - Wall
+  - 
+  - 
+  - 
+  - background
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: sky
+    uniqueID: 4039815069
+    locked: 0
+  - name: awan 1
+    uniqueID: 2017496507
+    locked: 0
+  - name: awan 2
+    uniqueID: 2927896151
+    locked: 0
+  - name: awan 3
+    uniqueID: 1173830749
+    locked: 0
+  - name: background
+    uniqueID: 1950032561
+    locked: 0
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: player
+    uniqueID: 598289021
+    locked: 0
+  - name: Ground
+    uniqueID: 1901423135
+    locked: 0
+  - name: Fore
+    uniqueID: 3277436265
+    locked: 0
+  m_RenderingLayers:
+  - Default
+  m_MigratedRenderPipelines: []
