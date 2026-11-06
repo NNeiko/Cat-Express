@@ -36,6 +36,9 @@ public class PlayerMovement : MonoBehaviour
     [Header("UI")]
     public TextMeshProUGUI trashCountText;
 
+    [Header("Animation")]
+    [SerializeField] private Animator animator;
+
     private void Awake()
     {
         rb2d = GetComponent<Rigidbody2D>();
@@ -47,6 +50,7 @@ public class PlayerMovement : MonoBehaviour
     {
         Move();
         Fly();
+        UpdateAnimation();
     }
 
     private void FixedUpdate()
@@ -64,6 +68,7 @@ public class PlayerMovement : MonoBehaviour
                 targetSpeedX,
                 groundAcceleration * Time.fixedDeltaTime);
             rb2d.linearVelocity = new Vector2(smoothX, rb2d.linearVelocity.y);
+            bool isRunning = movement.x != 0f;
         }
         else
         {
@@ -95,11 +100,11 @@ public class PlayerMovement : MonoBehaviour
         Gizmos.DrawWireSphere(grdDetector.position, grdDetectorrad);
     }
 
-    public void AddStamina(float amount)
-    {
-        currentStamina += amount;
-        currentStamina = Mathf.Clamp(currentStamina, 0f, maxStamina);
-    }
+    // public void AddStamina(float amount)
+    // {
+    //     currentStamina += amount;
+    //     currentStamina = Mathf.Clamp(currentStamina, 0f, maxStamina);
+    // }
 
     void Move()
     {
@@ -160,5 +165,13 @@ public class PlayerMovement : MonoBehaviour
         {
             trashCountText.text = GameObject.FindGameObjectsWithTag("Indikator").Length.ToString();
         }
+    }
+
+    public void UpdateAnimation()
+    {
+        if (animator == null) return;
+        // 2. Update isFly (bernilai true jika karakter sedang TIDAK di tanah)
+        bool isFlying = !grounded;
+        animator.SetBool("_IsFly", isFlying);
     }
 }

@@ -3,8 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.UI;
 using TMPro;
-using Unity.Android.Gradle.Manifest;
-using Unity.VisualScripting;
+
 
 // TrashPickUp: menangani saat sampah diambil oleh player.
 public class TrashPickUp : MonoBehaviour
