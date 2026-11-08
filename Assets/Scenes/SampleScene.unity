@@ -13726,6 +13726,7 @@ GameObject:
   - component: {fileID: 519420033}
   - component: {fileID: 519420034}
   - component: {fileID: 519420035}
+  - component: {fileID: 519420036}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -13801,7 +13802,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.47349, y: -2.4700003, z: -10}
+  m_LocalPosition: {x: 3.47349, y: -2.7200003, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13877,6 +13878,18 @@ MonoBehaviour:
     MaxWindowSize: 0
     Padding: 0
   m_LegacyMaxWindowSize: -2
+--- !u!114 &519420036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90439284ff083c7b9b776cebe06740c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraShake
 --- !u!1 &524299900
 GameObject:
   m_ObjectHideFlags: 0
@@ -37759,7 +37772,7 @@ Transform:
   m_GameObject: {fileID: 1863386300}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.47349, y: -2.4700003, z: -10}
+  m_LocalPosition: {x: 3.47349, y: -2.7200003, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -38210,6 +38223,7 @@ GameObject:
   - component: {fileID: 2046599722}
   - component: {fileID: 2046599721}
   - component: {fileID: 2046599726}
+  - component: {fileID: 2046599727}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -38226,7 +38240,7 @@ Transform:
   m_GameObject: {fileID: 2046599719}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.47349, y: -7.4700003, z: 0}
+  m_LocalPosition: {x: 3.47349, y: -7.7200003, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -38365,6 +38379,9 @@ MonoBehaviour:
   maxHeart: 5
   currentHeart: 0
   bounceForce: 5
+  shakeDuration: 0.1
+  shakeMagnitude: 0.1
+  hitStopDuration: 0.08
 --- !u!95 &2046599726
 Animator:
   serializedVersion: 7
@@ -38387,6 +38404,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2046599727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2046599719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfc8c8d7dcf33e6d797e31b5dbe58f40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlashEffect
+  flashDuration: 0.16
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashShader: {fileID: 4800000, guid: 6d85df5638e34721a174a8b721c60aa3, type: 3}
 --- !u!1 &2047107487
 GameObject:
   m_ObjectHideFlags: 0

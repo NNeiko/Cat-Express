@@ -12,6 +12,14 @@ public class PlayerBounce : MonoBehaviour
     public float bounceForce = 5f;
     private Vector2 lastVelocity;
 
+    [Header("Juice Settings")]
+    public float shakeDuration = 0.1f;
+    public float shakeMagnitude = 0.1f;
+    public float hitStopDuration = 0.08f;
+
+    private Coroutine hitStopCoroutine;
+    private float previousTimeScale;
+
     void Awake()
     {
         rb2d = GetComponent<Rigidbody2D>();
@@ -26,18 +34,54 @@ public class PlayerBounce : MonoBehaviour
     // Saat nabrak wall, pantulkan dan kurangi nyawa.
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Wall"))
-        {
-            Vector2 normal = collision.contacts[0].normal;
-            
-            if (Mathf.Abs(normal.x) > 0.5f)
-            {                
-                Vector2 bounchDirection = Vector2.Reflect(lastVelocity.normalized, normal);        
-                rb2d.linearVelocity = bounchDirection * Mathf.Max(lastVelocity.magnitude, bounceForce); 
+        if (!collision.gameObject.CompareTag("Wall") || collision.contactCount == 0)
+            return;
 
-                DamageHit(1);
-            }
+        Vector2 normal = collision.GetContact(0).normal;
+        Vector2 velocityAfterHit = lastVelocity;
+
+        if (Mathf.Abs(normal.x) > 0.5f || normal.y < -0.5f)
+        {
+            Vector2 bounceDirection = Vector2.Reflect(lastVelocity.normalized, normal);
+            velocityAfterHit = bounceDirection * Mathf.Max(lastVelocity.magnitude, bounceForce);
+            DamageHit(1);
+            
+        FlashEffect effect = GetComponentInChildren<FlashEffect>();
+        if (effect != null)
+            effect.Flash();
+        else
+            Debug.LogWarning("PlayerBounce tidak menemukan FlashEffect pada Player atau child-nya.", this);
+
+        if (CameraShake.Instance != null)
+            CameraShake.Instance.Shake(shakeDuration, shakeMagnitude);
+
+        if (hitStopCoroutine == null)
+            hitStopCoroutine = StartCoroutine(HitStop(velocityAfterHit));
         }
+
+    }
+
+    private IEnumerator HitStop(Vector2 velocityAfterHit)
+    {
+        previousTimeScale = Time.timeScale;
+        Time.timeScale = 0f;
+        rb2d.linearVelocity = Vector2.zero;
+
+        yield return new WaitForSecondsRealtime(hitStopDuration);
+
+        Time.timeScale = previousTimeScale;
+        rb2d.linearVelocity = velocityAfterHit;
+        hitStopCoroutine = null;
+    }
+
+    private void OnDisable()
+    {
+        if (hitStopCoroutine == null)
+            return;
+
+        StopCoroutine(hitStopCoroutine);
+        hitStopCoroutine = null;
+        Time.timeScale = previousTimeScale;
     }
 
     void DamageHit(int damage)
