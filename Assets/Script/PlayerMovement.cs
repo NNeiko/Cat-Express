@@ -29,8 +29,8 @@ public class PlayerMovement : MonoBehaviour
     public DropZone dropZone;
 
     [Header("Stamina")]
-    public float maxStamina = 100f;
-    public float currentStamina;
+    //public float maxStamina = 100f;
+    //public float currentStamina;
     public float staminaRecoveryRate;
 
     [Header("UI")]
@@ -42,7 +42,7 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         rb2d = GetComponent<Rigidbody2D>();
-        currentStamina = maxStamina;
+        //currentStamina = maxStamina;
         UpdateUI();
     }
 

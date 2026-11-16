@@ -46,7 +46,7 @@ public class CameraShake : MonoBehaviour
         CinemachineCamera[] cameras = FindObjectsByType<CinemachineCamera>();
         if (cameras.Length == 0)
         {
-            Debug.LogWarning("CameraShake tidak menemukan CinemachineCamera aktif untuk menerima impulse.", this);
+            //Debug.LogWarning("CameraShake tidak menemukan CinemachineCamera aktif untuk menerima impulse.", this);
             return;
         }
 

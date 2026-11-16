@@ -20,7 +20,7 @@ public class FlashEffect : MonoBehaviour
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         if (spriteRenderer == null)
         {
-            Debug.LogError("FlashEffect membutuhkan SpriteRenderer pada objek ini atau child-nya.", this);
+            //Debug.LogError("FlashEffect membutuhkan SpriteRenderer pada objek ini atau child-nya.", this);
             return;
         }
 
@@ -29,7 +29,7 @@ public class FlashEffect : MonoBehaviour
 
         if (flashShader == null)
         {
-            Debug.LogError("Shader Sprites/HitFlash tidak ditemukan.", this);
+            //Debug.LogError("Shader Sprites/HitFlash tidak ditemukan.", this);
             return;
         }
 
@@ -46,13 +46,11 @@ public class FlashEffect : MonoBehaviour
         if (spriteRenderer == null || flashMaterial == null || flashDuration <= 0f)
             return;
 
-        if (flashRoutine != null)
-            StopCoroutine(flashRoutine);
-
+        StopFlash();
         flashRoutine = StartCoroutine(FlashRoutine());
     }
 
-    IEnumerator FlashRoutine()
+    private IEnumerator FlashRoutine()
     {
         SetFlashAmount(1f);
         yield return new WaitForSecondsRealtime(flashDuration);
@@ -70,14 +68,18 @@ public class FlashEffect : MonoBehaviour
 
     void OnDisable()
     {
-        if (flashRoutine != null)
-        {
-            StopCoroutine(flashRoutine);
-            flashRoutine = null;
-        }
-
+        StopFlash();
         if (spriteRenderer != null && flashMaterial != null)
             SetFlashAmount(0f);
+    }
+
+    private void StopFlash()
+    {
+        if (flashRoutine == null)
+            return;
+
+        StopCoroutine(flashRoutine);
+        flashRoutine = null;
     }
 
     void OnDestroy()
