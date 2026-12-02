@@ -1,5 +1,5 @@
 using UnityEngine;
-//using UnityEngine.SceneManagement;
+using UnityEngine.SceneManagement;
 
 public class SceneManager : MonoBehaviour
 {
@@ -7,6 +7,16 @@ public class SceneManager : MonoBehaviour
 
     public void SceneLoader()
     {
+        Time.timeScale = 1f;
         UnityEngine.SceneManagement.SceneManager.LoadScene(SceneName);
+    }
+
+
+    public void RestartGame()
+    {
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+        //PauseMenu.isGameOver = false;
+        UnityEngine.SceneManagement.SceneManager.LoadScene(name);
     }
 }

@@ -12,7 +12,8 @@ public class GameManager : MonoBehaviour
     [Header("Panel")]
     [SerializeField] private GameObject WinPanel;
     [SerializeField] private GameObject LosePanel;
-
+    [SerializeField] private TextMeshProUGUI FinishTimeWinText;
+    [SerializeField] private TextMeshProUGUI FinishTimeLoseText;
     [Header("Timer")]
     [SerializeField] private TextMeshProUGUI TimerText;
     public float WaktuBerjalan;
@@ -59,6 +60,7 @@ public class GameManager : MonoBehaviour
     {
         LosePanel.SetActive(true);
         Time.timeScale = 0f; // Pause the game
+        FinishTimeLoseText.text = "Time: " + TimerText.text;
         //playerHeart.Update();
     }
 
@@ -76,6 +78,7 @@ public class GameManager : MonoBehaviour
 
         int StarLearn = KalkulasiStar(WaktuBerjalan);
 
+        FinishTimeWinText.text = "Time: " + TimerText.text;
         Debug.Log("Level selesai" + WaktuBerjalan + "Detik. Mendapatkan " + StarLearn);
         //WinGame();
     }

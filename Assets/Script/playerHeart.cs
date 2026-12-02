@@ -56,7 +56,7 @@ public class playerHeart : MonoBehaviour
 
     }
 
-    // Ubah ikon hati yang sudah habis menjadi hati kosong.
+    //Ubah ikon hati yang sudah habis menjadi hati kosong.
     void replaceHeartIcon(int index)
     {
         if (index < 0 || index >= HeartIcon.Length) return;
