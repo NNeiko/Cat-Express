@@ -30,13 +30,16 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Sprite EmptySpriteStar;
     
 
+    private void Awake()
+    {
+        Time.timeScale = 1f;
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         WinPanel.SetActive(false);
         LosePanel.SetActive(false);
-
-        Time.timeScale = 1f; // Lanjut the game
     }
 
     void Update()

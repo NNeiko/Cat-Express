@@ -10,6 +10,7 @@ public class TrashPickUp : MonoBehaviour
 {
     [Tooltip("sprite sampah full")]
     private SpriteRenderer trashFull;
+    private TextMeshProUGUI InventoriFullText;
 
     [Tooltip("sprite sampah kosong")]
     public Sprite trash;
@@ -49,6 +50,8 @@ public class TrashPickUp : MonoBehaviour
 
         if (!player.CanCarryMoreTrash())
         {
+            //InventoriFullText.text= "Inventori Full 3/3";
+            // float Time = 2f;
             Debug.Log("Inventory penuh, sampah tidak bisa diambil.");
             return;
         }

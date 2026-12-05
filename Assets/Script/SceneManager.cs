@@ -8,6 +8,7 @@ public class SceneManager : MonoBehaviour
     public void SceneLoader()
     {
         Time.timeScale = 1f;
+        PauseMenu.isPaused = false;
         UnityEngine.SceneManagement.SceneManager.LoadScene(SceneName);
     }
 
@@ -16,7 +17,8 @@ public class SceneManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         AudioListener.pause = false;
-        //PauseMenu.isGameOver = false;
-        UnityEngine.SceneManagement.SceneManager.LoadScene(name);
+        PauseMenu.isPaused = false;
+        UnityEngine.SceneManagement.SceneManager.LoadScene(
+            UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
     }
 }

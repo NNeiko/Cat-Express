@@ -60,14 +60,14 @@ TagManager:
   - name: Shadow
     uniqueID: 4002179649
     locked: 0
+  - name: Ground
+    uniqueID: 1901423135
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
   - name: player
     uniqueID: 598289021
-    locked: 0
-  - name: Ground
-    uniqueID: 1901423135
     locked: 0
   - name: Fore
     uniqueID: 3277436265
