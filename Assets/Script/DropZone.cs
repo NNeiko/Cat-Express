@@ -61,8 +61,10 @@ public class DropZone : MonoBehaviour
         }
 
         player.PlayerTake.Clear();
+        player.UpdateCarryCountUI();
         UpdateUI();
         Debug.Log("sampah tersimpan di truk: " + deliveredTrash);
+        
     }
 
     public void AddTrash(GameObject Trash)
@@ -76,7 +78,7 @@ public class DropZone : MonoBehaviour
     {
         if (trashCountText != null)
         {
-            trashCountText.text = carryTrash.Count + "/" + maxTrash;
+            trashCountText.text = "TRUCK = " + carryTrash.Count + "/" + maxTrash;
         }
     }
 }

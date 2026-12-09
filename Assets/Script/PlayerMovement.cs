@@ -25,6 +25,8 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Inventory")]
     public List<GameObject> PlayerTake = new List<GameObject>();
+    [SerializeField] private TextMeshProUGUI carryCountText;
+    public int carryReset = 0;
     public int maxTrash = 5;
     public DropZone dropZone;
 
@@ -139,7 +141,36 @@ public class PlayerMovement : MonoBehaviour
     public void AddTrash(GameObject trash)
     {
         PlayerTake.Add(trash);
+        UpdateCarryCountUI();
+        //carry trash kembali ke 0 ketika sampah masuk di truk
+        //Debug.Log("PlayerTake.Count: " + PlayerTake.Count + ", maxTrash: " + maxTrash);
     }
+
+    public void UpdateCarryCountUI()
+    {
+        if (carryCountText != null)
+        {
+            carryCountText.text = "BAG = " + PlayerTake.Count + "/" + maxTrash;
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if(other.CompareTag("DropZone") && carryReset >= maxTrash)
+        {
+            resetCarryCount();
+            UpdateUI();
+        }
+    }
+
+    private void resetCarryCount()
+    {
+        carryReset = 0;
+        UpdateUI();
+        Debug.Log("Nilai penuh berhasil disetor! Kembali ke 0.");
+    }
+
+
 
     public void RemoveCarriedTrash()
     {
@@ -153,6 +184,7 @@ public class PlayerMovement : MonoBehaviour
                 if (trashObject.CompareTag("Trash"))
                 {
                     Destroy(trashObject);
+                    // PlayerTake.Clear();
                 }
             }
         }
@@ -174,4 +206,18 @@ public class PlayerMovement : MonoBehaviour
         bool isFlying = !grounded;
         animator.SetBool("_IsFly", isFlying);
     }
+
+        // void OnTriggerEnter2D(Collider2D other)
+    // {
+    //     if (other.CompareTag("DropZone"))
+    //     {
+    //         dropZone = other.GetComponent<DropZone>();
+    //         if (dropZone != null)
+    //         {
+    //             dropZone.AddTrash(gameObject);
+    //             RemoveCarriedTrash();
+    //             UpdateUI();
+    //         }
+    //     }
+    // }
 }

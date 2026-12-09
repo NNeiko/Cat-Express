@@ -84,7 +84,7 @@ public class PlayerBounce : MonoBehaviour
         Time.timeScale = previousTimeScale;
     }
 
-    void DamageHit(int damage)
+    public void DamageHit(int damage)
     {
         currentHeart -= damage;
     }
