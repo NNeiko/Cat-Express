@@ -28275,6 +28275,18 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -50
       objectReference: {fileID: 0}
+    - target: {fileID: 1762490154067558957, guid: a09bf1ea099bf46c2b4f0529026cd9ca, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 4d44ccb87983c27319b61d63d5202fda, type: 2}
+    - target: {fileID: 1762490154067558957, guid: a09bf1ea099bf46c2b4f0529026cd9ca, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2096878645634403457, guid: 4d44ccb87983c27319b61d63d5202fda, type: 2}
+    - target: {fileID: 1762490154067558957, guid: a09bf1ea099bf46c2b4f0529026cd9ca, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2644166121582784262, guid: a09bf1ea099bf46c2b4f0529026cd9ca, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -28293,7 +28305,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2644166121582784262, guid: a09bf1ea099bf46c2b4f0529026cd9ca, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -64.759995
+      value: 50.000008
       objectReference: {fileID: 0}
     - target: {fileID: 2644166121582784262, guid: a09bf1ea099bf46c2b4f0529026cd9ca, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -28405,7 +28417,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6421376951621621619, guid: a09bf1ea099bf46c2b4f0529026cd9ca, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 50.000008
+      value: -64.759995
       objectReference: {fileID: 0}
     - target: {fileID: 6421376951621621619, guid: a09bf1ea099bf46c2b4f0529026cd9ca, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -29631,6 +29643,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1067205303803821088, guid: 02e3a039a323625b8b155c218cb51f6f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4511620663395456884, guid: 02e3a039a323625b8b155c218cb51f6f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -29768,6 +29784,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6855362384153084698, guid: 02e3a039a323625b8b155c218cb51f6f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6958095827354638062, guid: 02e3a039a323625b8b155c218cb51f6f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
       objectReference: {fileID: 0}
@@ -30792,6 +30812,17 @@ SpriteRenderer:
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1600250888381483607, guid: a09bf1ea099bf46c2b4f0529026cd9ca, type: 3}
   m_PrefabInstance: {fileID: 589223047}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &1426547676 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2709603913529708281, guid: 13f260265ae39b45683d23a73cc81b9f, type: 3}
+  m_PrefabInstance: {fileID: 1685959188}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -83322,6 +83353,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3114407801280718838, guid: 13f260265ae39b45683d23a73cc81b9f, type: 3}
+      propertyPath: notifyText
+      value: 
+      objectReference: {fileID: 1426547676}
     - target: {fileID: 7516080838100522464, guid: 13f260265ae39b45683d23a73cc81b9f, type: 3}
       propertyPath: m_Name
       value: Truck
@@ -83334,6 +83369,10 @@ PrefabInstance:
       propertyPath: maxTrash
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 7736639980538818100, guid: 13f260265ae39b45683d23a73cc81b9f, type: 3}
+      propertyPath: TextNotify
+      value: 
+      objectReference: {fileID: 1685959189}
     - target: {fileID: 7736639980538818100, guid: 13f260265ae39b45683d23a73cc81b9f, type: 3}
       propertyPath: GameManager
       value: 
@@ -83351,6 +83390,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 13f260265ae39b45683d23a73cc81b9f, type: 3}
+--- !u!114 &1685959189 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3114407801280718838, guid: 13f260265ae39b45683d23a73cc81b9f, type: 3}
+  m_PrefabInstance: {fileID: 1685959188}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572550fcdb2b31e518dc956ad58d548c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TextNotify
 --- !u!1 &1699315434
 GameObject:
   m_ObjectHideFlags: 0
@@ -86300,6 +86350,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Timer
       objectReference: {fileID: 0}
+    - target: {fileID: 8768169850128187100, guid: b9fb2c5fe5d628fbaa860b631e7b58f0, type: 3}
+      propertyPath: m_fontStyle
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -88482,7 +88536,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3012694588285650452, guid: fd47775ffa320cf49a36b61ab55ef9fd, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -186
+      value: -170.1
       objectReference: {fileID: 0}
     - target: {fileID: 3012694588285650452, guid: fd47775ffa320cf49a36b61ab55ef9fd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -88494,6 +88548,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3012694588285650452, guid: fd47775ffa320cf49a36b61ab55ef9fd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4515771400154660174, guid: fd47775ffa320cf49a36b61ab55ef9fd, type: 3}
+      propertyPath: m_text
+      value: COLLECTION = 0/6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4515771400154660174, guid: fd47775ffa320cf49a36b61ab55ef9fd, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 3d7c64830700d8839963e4d03cc69a30, type: 2}
+    - target: {fileID: 4515771400154660174, guid: fd47775ffa320cf49a36b61ab55ef9fd, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 5364411524479146170, guid: 3d7c64830700d8839963e4d03cc69a30, type: 2}
+    - target: {fileID: 4515771400154660174, guid: fd47775ffa320cf49a36b61ab55ef9fd, type: 3}
+      propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -89323,6 +89393,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e8eece9bc3ea552eb192efe9d78b25d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  currentLevelIndex: 1
   WinPanel: {fileID: 2194540885605016732}
   LosePanel: {fileID: 7748540994456876029}
   FinishTimeWinText: {fileID: 1421137632}
@@ -89330,7 +89401,7 @@ MonoBehaviour:
   TimerText: {fileID: 4525887368560575674}
   WaktuBerjalan: 0
   TimerAktif: 1
-  TreeStar: 60
+  ThreeStar: 60
   TwoStar: 90
   OneStar: 120
   StarImage:

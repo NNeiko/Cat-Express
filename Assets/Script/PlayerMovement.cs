@@ -150,7 +150,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (carryCountText != null)
         {
-            carryCountText.text = "BAG = " + PlayerTake.Count + "/" + maxTrash;
+            carryCountText.text = "HAND = " + PlayerTake.Count + "/" + maxTrash;
         }
     }
 
@@ -167,7 +167,7 @@ public class PlayerMovement : MonoBehaviour
     {
         carryReset = 0;
         UpdateUI();
-        Debug.Log("Nilai penuh berhasil disetor! Kembali ke 0.");
+        Debug.Log("reset berhasil");
     }
 
 

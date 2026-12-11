@@ -29380,6 +29380,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3114407801280718838, guid: 13f260265ae39b45683d23a73cc81b9f, type: 3}
+      propertyPath: notifyText
+      value: 
+      objectReference: {fileID: 237650592}
     - target: {fileID: 7516080838100522464, guid: 13f260265ae39b45683d23a73cc81b9f, type: 3}
       propertyPath: m_Name
       value: Truck
@@ -29388,6 +29392,10 @@ PrefabInstance:
       propertyPath: maxTrash
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7736639980538818100, guid: 13f260265ae39b45683d23a73cc81b9f, type: 3}
+      propertyPath: TextNotify
+      value: 
+      objectReference: {fileID: 237650591}
     - target: {fileID: 7736639980538818100, guid: 13f260265ae39b45683d23a73cc81b9f, type: 3}
       propertyPath: GameManager
       value: 
@@ -29405,6 +29413,28 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 13f260265ae39b45683d23a73cc81b9f, type: 3}
+--- !u!114 &237650591 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3114407801280718838, guid: 13f260265ae39b45683d23a73cc81b9f, type: 3}
+  m_PrefabInstance: {fileID: 237650590}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572550fcdb2b31e518dc956ad58d548c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TextNotify
+--- !u!114 &237650592 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2709603913529708281, guid: 13f260265ae39b45683d23a73cc81b9f, type: 3}
+  m_PrefabInstance: {fileID: 237650590}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &243089573
 GameObject:
   m_ObjectHideFlags: 0
@@ -31054,10 +31084,10 @@ RectTransform:
   - {fileID: 1202473448}
   m_Father: {fileID: 2087401910}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -165.20001, y: 181.05002}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -212.9}
+  m_SizeDelta: {x: 234.63, y: 92.25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &924281597
 MonoBehaviour:
@@ -31135,7 +31165,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 8817100235482237351, guid: 20a50e24017c4373280bd17ea9dcb20f, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -32179,8 +32209,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 5}
+  m_SizeDelta: {x: 0, y: 10}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1202473449
 MonoBehaviour:
@@ -32204,15 +32234,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: NEXT
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d1382ee907b9ea142b2e54164267746d, type: 2}
+  m_sharedMaterial: {fileID: 8412875245536447914, guid: d1382ee907b9ea142b2e54164267746d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4280567677
+  m_fontColor: {r: 0.49019608, g: 0.2784314, b: 0.14117648, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -32229,8 +32259,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 48
+  m_fontSizeBase: 48
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -32408,15 +32438,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: FLY
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 4fe632dfa7fb92ed3893972e91c1d752, type: 2}
+  m_sharedMaterial: {fileID: 8136967208813001960, guid: 4fe632dfa7fb92ed3893972e91c1d752, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4280567677
+  m_fontColor: {r: 0.49019608, g: 0.2784314, b: 0.14117648, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -32433,8 +32463,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 54
+  m_fontSizeBase: 54
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -32624,7 +32654,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -188.95004}
-  m_SizeDelta: {x: 200, y: 50}
+  m_SizeDelta: {x: 294, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1431189947
 MonoBehaviour:
@@ -32650,15 +32680,15 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 4fe632dfa7fb92ed3893972e91c1d752, type: 2}
+  m_sharedMaterial: {fileID: 8136967208813001960, guid: 4fe632dfa7fb92ed3893972e91c1d752, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4280567677
+  m_fontColor: {r: 0.49019608, g: 0.2784314, b: 0.14117648, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -32675,15 +32705,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 54
+  m_fontSizeBase: 54
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 1
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -63838,15 +63868,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: MOVE
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 4fe632dfa7fb92ed3893972e91c1d752, type: 2}
+  m_sharedMaterial: {fileID: 8136967208813001960, guid: 4fe632dfa7fb92ed3893972e91c1d752, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4280567677
+  m_fontColor: {r: 0.49019608, g: 0.2784314, b: 0.14117648, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -63863,8 +63893,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 54
+  m_fontSizeBase: 54
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -67161,6 +67191,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e8eece9bc3ea552eb192efe9d78b25d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  currentLevelIndex: 1
   WinPanel: {fileID: 2194540885605016732}
   LosePanel: {fileID: 7748540994456876029}
   FinishTimeWinText: {fileID: 1421137632}
@@ -67168,7 +67199,7 @@ MonoBehaviour:
   TimerText: {fileID: 4525887368560575674}
   WaktuBerjalan: 0
   TimerAktif: 0
-  TreeStar: 60
+  ThreeStar: 90
   TwoStar: 90
   OneStar: 120
   StarImage:

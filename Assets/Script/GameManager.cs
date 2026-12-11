@@ -1,50 +1,50 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
-using System.Threading;
 using UnityEngine.UI;
-using System;
 
 public class GameManager : MonoBehaviour
 {
+    [Header("Level Identity")]
+    [SerializeField] private int currentLevelIndex = 1; // Sesuaikan di Inspector per scene
+
     [Header("Panel")]
     [SerializeField] private GameObject WinPanel;
     [SerializeField] private GameObject LosePanel;
     [SerializeField] private TextMeshProUGUI FinishTimeWinText;
     [SerializeField] private TextMeshProUGUI FinishTimeLoseText;
+    
     [Header("Timer")]
     [SerializeField] private TextMeshProUGUI TimerText;
     public float WaktuBerjalan;
     public bool TimerAktif = true;
 
-    [Header("Star Target")]
-    public float TreeStar = 90f;
+    [Header("Star Target (Detik)")]
+    public float ThreeStar = 90f;
     public float TwoStar = 120f;
     public float OneStar = 200f;
 
-    [Header("Star icon")]
+    [Header("Star Icon")]
     [SerializeField] private Image[] StarImage;
     [SerializeField] private Sprite FullSpriteStar;
     [SerializeField] private Sprite EmptySpriteStar;
-    
+
+    private bool isGameEnded = false;
 
     private void Awake()
     {
         Time.timeScale = 1f;
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         WinPanel.SetActive(false);
         LosePanel.SetActive(false);
     }
 
-    void Update()
+    private void Update()
     {
-        if(TimerAktif)
+        if (TimerAktif)
         {
             WaktuBerjalan += Time.deltaTime;
             TampilkanWaktu();
@@ -53,18 +53,23 @@ public class GameManager : MonoBehaviour
 
     public void WinGame()
     {
-        WinPanel.SetActive(true);
-        Time.timeScale = 0f; // Pause the game
-        FinishLevel();
+        if (isGameEnded) return;
+        isGameEnded = true;
 
+        FinishLevel();
+        WinPanel.SetActive(true);
+        Time.timeScale = 0f;
     }
 
     public void LoseGame()
     {
+        if (isGameEnded) return;
+        isGameEnded = true;
+
+        TimerAktif = false;
         LosePanel.SetActive(true);
-        Time.timeScale = 0f; // Pause the game
+        Time.timeScale = 0f;
         FinishTimeLoseText.text = "Time: " + TimerText.text;
-        //playerHeart.Update();
     }
 
     public void TampilkanWaktu()
@@ -79,31 +84,30 @@ public class GameManager : MonoBehaviour
     {
         TimerAktif = false;
 
-        int StarLearn = KalkulasiStar(WaktuBerjalan);
+        int starsEarned = KalkulasiStar(WaktuBerjalan);
+
+        // Simpan jumlah bintang & buka level berikutnya untuk Level Select
+        LevelSelectManager.CompleteLevel(currentLevelIndex, starsEarned);
 
         FinishTimeWinText.text = "Time: " + TimerText.text;
-        Debug.Log("Level selesai" + WaktuBerjalan + "Detik. Mendapatkan " + StarLearn);
-        //WinGame();
+        Debug.Log($"Level {currentLevelIndex} selesai dalam {WaktuBerjalan:F1} detik. Mendapatkan {starsEarned} bintang.");
     }
 
-    private int KalkulasiStar(float FinalTime)
+    private int KalkulasiStar(float finalTime)
     {
         int starCount;
-        if (FinalTime <= TreeStar)
+
+        if (finalTime <= ThreeStar)
         {
             starCount = 3;
         }
-        else if (FinalTime <= TwoStar)
+        else if (finalTime <= TwoStar)
         {
             starCount = 2;
         }
-        else if (FinalTime >= OneStar)
-        {
-            starCount = 1;
-        }
         else
         {
-            return 0;
+            starCount = 1; // Semua waktu di atas TwoStar tetap dapat minimal 1 bintang karena berhasil menang
         }
 
         for (int i = 0; i < StarImage.Length; i++)
