@@ -20,9 +20,16 @@ public class GameManager : MonoBehaviour
     public bool TimerAktif = true;
 
     [Header("Star Target (Detik)")]
-    public float ThreeStar = 90f;
-    public float TwoStar = 120f;
-    public float OneStar = 200f;
+    //public float waktuBerjalan = 0f;
+    public float ThreeStar;
+    public float TwoStar;
+    public float OneStar;
+
+    [Header("Star In Game")]
+    public Image[] StarInGameImage;
+    public Sprite StarOn;
+    public Sprite StarOff;
+    public int jumlahBintang = 3;
 
     [Header("Star Icon")]
     [SerializeField] private Image[] StarImage;
@@ -48,7 +55,24 @@ public class GameManager : MonoBehaviour
         {
             WaktuBerjalan += Time.deltaTime;
             TampilkanWaktu();
-        }        
+
+            if (WaktuBerjalan <= ThreeStar)
+            {
+                UpdateBintang(3);
+            }
+            else if (WaktuBerjalan <= TwoStar)
+            {
+                UpdateBintang(2);
+            }
+            else if (WaktuBerjalan <= OneStar)
+            {
+                UpdateBintang(1);
+            }
+            // else
+            // {
+            //     UpdateBintang(0);
+            // }
+        }
     }
 
     public void WinGame()
@@ -78,6 +102,8 @@ public class GameManager : MonoBehaviour
         int Detik = Mathf.FloorToInt(WaktuBerjalan % 60);
 
         TimerText.text = string.Format("{0:00}:{1:00}", Menit, Detik);
+
+        
     }
 
     public void FinishLevel()
@@ -116,5 +142,31 @@ public class GameManager : MonoBehaviour
         }
 
         return starCount;
+    }
+
+    void UpdateBintang(int targetBintang)
+    {
+        // Hanya jalankan perubahan jika jumlah bintang berubah (agar lebih ringan)
+        if (jumlahBintang == targetBintang) return;
+
+        jumlahBintang = targetBintang;
+
+        for (int i = 0; i < StarInGameImage.Length; i++)
+        {
+            if (i < jumlahBintang)
+            {
+                // Bintang masih aktif
+                StarInGameImage[i].sprite = StarOn;
+                // Jika ingin benar-benar hilang/transparan, gunakan:
+                // gambarBintang[i].enabled = true; 
+            }
+            else
+            {
+                // Bintang hilang/redup
+                StarInGameImage[i].sprite = StarOff;
+                // Jika ingin benar-benar hilang dari layar, gunakan:
+                // gambarBintang[i].enabled = false;
+            }
+        }
     }
 }

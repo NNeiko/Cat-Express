@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+[DefaultExecutionOrder(100)]
 public class OffScreenTargetIndikator : MonoBehaviour
 {
     public GameObject[] targets;
@@ -56,7 +57,7 @@ public class OffScreenTargetIndikator : MonoBehaviour
         }
     }
 
-    private void Update()
+    private void LateUpdate()
     {
         if (targetIndicators == null || targetIndicators.Count == 0)
         {

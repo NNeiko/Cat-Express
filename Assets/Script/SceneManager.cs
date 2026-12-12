@@ -5,13 +5,36 @@ public class SceneManager : MonoBehaviour
 {
     public string SceneName;
 
-    public void SceneLoader()
+    public void LoadScene()
     {
         Time.timeScale = 1f;
         PauseMenu.isPaused = false;
         UnityEngine.SceneManagement.SceneManager.LoadScene(SceneName);
     }
 
+    public void LoadSceneWithTransition()
+    {
+        if (SceneTransisiInstance == null)
+        {
+            SceneTransisiInstance = FindAnyObjectByType<SceneTransisi>();
+        }
+
+        Time.timeScale = 1f;
+        PauseMenu.isPaused = false;
+        StartCoroutine(LoadSceneAfterTransition());
+    }
+
+    private SceneTransisi SceneTransisiInstance;
+
+    private System.Collections.IEnumerator LoadSceneAfterTransition()
+    {
+        if (SceneTransisiInstance != null)
+        {
+            yield return StartCoroutine(SceneTransisiInstance.Transisi());
+        }
+
+        UnityEngine.SceneManagement.SceneManager.LoadScene(SceneName);
+    }
 
     public void RestartGame()
     {
@@ -25,6 +48,6 @@ public class SceneManager : MonoBehaviour
     public void QuitGame()
     {
         Application.Quit();
-        
+
     }
 }

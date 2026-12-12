@@ -6,7 +6,6 @@ public class PauseMenu : MonoBehaviour
 
     [Header("Pause Button")]
     [SerializeField]private GameObject PausePanel;
-    [SerializeField]private GameObject PauseBtn;
     public static bool isPaused;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

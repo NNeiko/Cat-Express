@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Collections;
 
 public class LevelButtonUI : MonoBehaviour
 {
@@ -14,6 +15,7 @@ public class LevelButtonUI : MonoBehaviour
     [SerializeField] private TMP_Text levelNumberText;
     [SerializeField] private GameObject starsContainer;
     [SerializeField] private Image[] starImages; 
+    [SerializeField] private SceneTransisi sceneTransisi;
 
     [Header("Aset Sprite")]
     [SerializeField] private Sprite unlockedBoardSprite;
@@ -45,6 +47,20 @@ public class LevelButtonUI : MonoBehaviour
 
     public void LoadLevelScene()
     {
+        if (!string.IsNullOrEmpty(sceneName) &&
+            (sceneTransisi == null || !sceneTransisi.IsTransitioning))
+        {
+            StartCoroutine(LoadLevelWithTransition());
+        }
+    }
+
+    private IEnumerator LoadLevelWithTransition()
+    {
+        if (sceneTransisi != null)
+        {
+            yield return StartCoroutine(sceneTransisi.Transisi());
+        }
+
         UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
     }
 }

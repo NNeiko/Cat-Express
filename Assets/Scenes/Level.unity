@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 4757960}
   - component: {fileID: 4757959}
   - component: {fileID: 4757962}
+  - component: {fileID: 4757963}
   m_Layer: 5
   m_Name: Level 1
   m_TagString: Untagged
@@ -276,10 +277,25 @@ MonoBehaviour:
   - {fileID: 1630254814}
   - {fileID: 2068812756}
   - {fileID: 1495598983}
+  sceneTransisi: {fileID: 4757963}
   unlockedBoardSprite: {fileID: 8817100235482237351, guid: 20a50e24017c4373280bd17ea9dcb20f, type: 3}
   lockedBoardSprite: {fileID: 634492347, guid: 20a50e24017c4373280bd17ea9dcb20f, type: 3}
   activeStarSprite: {fileID: 5456091557459532497, guid: 900d8f80a660ebe48888016f5f0250ec, type: 3}
   emptyStarSprite: {fileID: 253091562, guid: 900d8f80a660ebe48888016f5f0250ec, type: 3}
+--- !u!114 &4757963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4757956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: feb3d5110fa95e058ae03bef1d4d693d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneTransisi
+  transitionAnim: {fileID: 837125064}
+  transitionTime: 1.5
 --- !u!1 &261585382
 GameObject:
   m_ObjectHideFlags: 0
@@ -368,6 +384,7 @@ GameObject:
   - component: {fileID: 279179542}
   - component: {fileID: 279179541}
   - component: {fileID: 279179544}
+  - component: {fileID: 279179545}
   m_Layer: 5
   m_Name: Level 5
   m_TagString: Untagged
@@ -512,10 +529,25 @@ MonoBehaviour:
   - {fileID: 1349699673}
   - {fileID: 1169260750}
   - {fileID: 728282438}
+  sceneTransisi: {fileID: 279179545}
   unlockedBoardSprite: {fileID: 8817100235482237351, guid: 20a50e24017c4373280bd17ea9dcb20f, type: 3}
   lockedBoardSprite: {fileID: 634492347, guid: 20a50e24017c4373280bd17ea9dcb20f, type: 3}
   activeStarSprite: {fileID: 5456091557459532497, guid: 900d8f80a660ebe48888016f5f0250ec, type: 3}
   emptyStarSprite: {fileID: 253091562, guid: 900d8f80a660ebe48888016f5f0250ec, type: 3}
+--- !u!114 &279179545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279179538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: feb3d5110fa95e058ae03bef1d4d693d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneTransisi
+  transitionAnim: {fileID: 837125064}
+  transitionTime: 1
 --- !u!1 &350486088
 GameObject:
   m_ObjectHideFlags: 0
@@ -717,6 +749,7 @@ GameObject:
   - component: {fileID: 442892319}
   - component: {fileID: 442892318}
   - component: {fileID: 442892321}
+  - component: {fileID: 442892322}
   m_Layer: 5
   m_Name: Level 3
   m_TagString: Untagged
@@ -861,10 +894,25 @@ MonoBehaviour:
   - {fileID: 756622781}
   - {fileID: 1702722495}
   - {fileID: 1412892921}
+  sceneTransisi: {fileID: 442892322}
   unlockedBoardSprite: {fileID: 8817100235482237351, guid: 20a50e24017c4373280bd17ea9dcb20f, type: 3}
   lockedBoardSprite: {fileID: 634492347, guid: 20a50e24017c4373280bd17ea9dcb20f, type: 3}
   activeStarSprite: {fileID: 5456091557459532497, guid: 900d8f80a660ebe48888016f5f0250ec, type: 3}
   emptyStarSprite: {fileID: 253091562, guid: 900d8f80a660ebe48888016f5f0250ec, type: 3}
+--- !u!114 &442892322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 442892315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: feb3d5110fa95e058ae03bef1d4d693d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneTransisi
+  transitionAnim: {fileID: 837125064}
+  transitionTime: 1
 --- !u!1 &663335241
 GameObject:
   m_ObjectHideFlags: 0
@@ -1115,6 +1163,16 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 756622779}
   m_CullTransparentMesh: 1
+--- !u!224 &837125061 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+  m_PrefabInstance: {fileID: 9192678284992415843}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &837125064 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 2923287383232088481, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+  m_PrefabInstance: {fileID: 9192678284992415843}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &878156476
 GameObject:
   m_ObjectHideFlags: 0
@@ -1552,6 +1610,7 @@ GameObject:
   - component: {fileID: 1182523559}
   - component: {fileID: 1182523558}
   - component: {fileID: 1182523561}
+  - component: {fileID: 1182523562}
   m_Layer: 5
   m_Name: Level 2
   m_TagString: Untagged
@@ -1696,10 +1755,25 @@ MonoBehaviour:
   - {fileID: 355332469}
   - {fileID: 261585384}
   - {fileID: 396135466}
+  sceneTransisi: {fileID: 1182523562}
   unlockedBoardSprite: {fileID: 8817100235482237351, guid: 20a50e24017c4373280bd17ea9dcb20f, type: 3}
   lockedBoardSprite: {fileID: 634492347, guid: 20a50e24017c4373280bd17ea9dcb20f, type: 3}
   activeStarSprite: {fileID: 5456091557459532497, guid: 900d8f80a660ebe48888016f5f0250ec, type: 3}
   emptyStarSprite: {fileID: 253091562, guid: 900d8f80a660ebe48888016f5f0250ec, type: 3}
+--- !u!114 &1182523562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1182523555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: feb3d5110fa95e058ae03bef1d4d693d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneTransisi
+  transitionAnim: {fileID: 837125064}
+  transitionTime: 1
 --- !u!1 &1324870957
 GameObject:
   m_ObjectHideFlags: 0
@@ -2988,6 +3062,7 @@ RectTransform:
   m_Children:
   - {fileID: 663335242}
   - {fileID: 2098003689}
+  - {fileID: 837125061}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3008,6 +3083,7 @@ GameObject:
   - component: {fileID: 2027615984}
   - component: {fileID: 2027615983}
   - component: {fileID: 2027615986}
+  - component: {fileID: 2027615987}
   m_Layer: 5
   m_Name: Level 4
   m_TagString: Untagged
@@ -3152,10 +3228,25 @@ MonoBehaviour:
   - {fileID: 1136796415}
   - {fileID: 1620234118}
   - {fileID: 2128434308}
+  sceneTransisi: {fileID: 2027615987}
   unlockedBoardSprite: {fileID: 8817100235482237351, guid: 20a50e24017c4373280bd17ea9dcb20f, type: 3}
   lockedBoardSprite: {fileID: 634492347, guid: 20a50e24017c4373280bd17ea9dcb20f, type: 3}
   activeStarSprite: {fileID: 5456091557459532497, guid: 900d8f80a660ebe48888016f5f0250ec, type: 3}
   emptyStarSprite: {fileID: 253091562, guid: 900d8f80a660ebe48888016f5f0250ec, type: 3}
+--- !u!114 &2027615987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2027615980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: feb3d5110fa95e058ae03bef1d4d693d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneTransisi
+  transitionAnim: {fileID: 837125064}
+  transitionTime: 1
 --- !u!1 &2030769103
 GameObject:
   m_ObjectHideFlags: 0
@@ -3373,7 +3464,8 @@ GameObject:
   - component: {fileID: 2095602565}
   - component: {fileID: 2095602564}
   - component: {fileID: 2095602563}
-  - component: {fileID: 2095602566}
+  - component: {fileID: 2095602567}
+  - component: {fileID: 2095602568}
   m_Layer: 5
   m_Name: Tutorial
   m_TagString: Untagged
@@ -3445,9 +3537,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2095602566}
-        m_TargetAssemblyTypeName: SceneManager, Assembly-CSharp
-        m_MethodName: SceneLoader
+      - m_Target: {fileID: 2095602568}
+        m_TargetAssemblyTypeName: LevelButtonUI, Assembly-CSharp
+        m_MethodName: LoadLevelScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3495,7 +3587,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2095602561}
   m_CullTransparentMesh: 1
---- !u!114 &2095602566
+--- !u!114 &2095602567
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3504,10 +3596,35 @@ MonoBehaviour:
   m_GameObject: {fileID: 2095602561}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ac46612bcb4657baa90bac475371eafc, type: 3}
+  m_Script: {fileID: 11500000, guid: feb3d5110fa95e058ae03bef1d4d693d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SceneManager
-  SceneName: Tutorial
+  m_EditorClassIdentifier: Assembly-CSharp::SceneTransisi
+  transitionAnim: {fileID: 837125064}
+  transitionTime: 1
+--- !u!114 &2095602568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2095602561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bea1dcecb6a79a5d19e9cf748b8cff02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelButtonUI
+  levelIndex: 0
+  sceneName: Tutorial
+  button: {fileID: 2095602563}
+  boardImage: {fileID: 2095602564}
+  levelNumberText: {fileID: 878156478}
+  starsContainer: {fileID: 0}
+  starImages: []
+  sceneTransisi: {fileID: 2095602567}
+  unlockedBoardSprite: {fileID: 0}
+  lockedBoardSprite: {fileID: 0}
+  activeStarSprite: {fileID: 0}
+  emptyStarSprite: {fileID: 0}
 --- !u!1 &2098003688
 GameObject:
   m_ObjectHideFlags: 0
@@ -3607,7 +3724,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2098003690}
         m_TargetAssemblyTypeName: SceneManager, Assembly-CSharp
-        m_MethodName: SceneLoader
+        m_MethodName: LoadScene
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3867,6 +3984,111 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2137809723}
   m_CullTransparentMesh: 1
+--- !u!1001 &9192678284992415843
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1810138730}
+    m_Modifications:
+    - target: {fileID: 446417281970307551, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_Name
+      value: Panel Transisi
+      objectReference: {fileID: 0}
+    - target: {fileID: 446417281970307551, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2923287383232088481, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8157371048833022826, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fb40fb37fca1b45a38a9862997aeb9a0, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

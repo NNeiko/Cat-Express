@@ -16,14 +16,8 @@ public class CameraController : MonoBehaviour
     [SerializeField] private float maxX;
     private Vector3 playerPosition;
 
-    // Start biasanya kosong karena follow kamera dilakukan dari Update.
-    void Start()
-    {
-        
-    }
-
-    // Update menghitung posisi target kamera berdasarkan posisi player dan arah hadap player.
-    void Update()
+    // LateUpdate follows the interpolated player position after physics and gameplay updates.
+    void LateUpdate()
     {
         playerPosition = new Vector3(player.transform.position.x, transform.position.y, transform.position.z);
 

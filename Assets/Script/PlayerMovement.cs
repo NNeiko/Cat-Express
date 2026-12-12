@@ -44,6 +44,7 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         rb2d = GetComponent<Rigidbody2D>();
+        rb2d.interpolation = RigidbodyInterpolation2D.Interpolate;
         //currentStamina = maxStamina;
         UpdateUI();
     }
