@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.UI;
 using TMPro;
@@ -12,21 +11,38 @@ public class TrashPickUp : MonoBehaviour
     private SpriteRenderer trashFull;
     private TextMeshProUGUI InventoriFullText;
 
+    [Header("Text Messages")]
+    [SerializeField] private TextMeshProUGUI HandFullText;
+
     [Tooltip("sprite sampah kosong")]
     public Sprite trash;
     public GameObject BagIndikator;
 
     private bool isPickedUp;
+    private static float handFullMessageUntil;
 
     void Start()
     {
         trashFull = GetComponent<SpriteRenderer>();
-        //BagIndikator = GetComponent<GameObject>();
+        if (HandFullText == null)
+        {
+            HandFullText = GetComponentInChildren<TextMeshProUGUI>(true);
+        }
+
+        if (HandFullText != null)
+        {
+            HandFullText.gameObject.SetActive(false);
+        }
     }
 
     void Update()
     {
-
+        if (HandFullText != null
+            && HandFullText.gameObject.activeSelf
+            && Time.time >= handFullMessageUntil)
+        {
+            HandFullText.gameObject.SetActive(false);
+        }
     }
 
     // Cek player, kapasitas, lalu simpan sampah.
@@ -50,9 +66,20 @@ public class TrashPickUp : MonoBehaviour
 
         if (!player.CanCarryMoreTrash())
         {
-            //InventoriFullText.text= "Inventori Full 3/3";
-            // float Time = 2f;
+            if (HandFullText != null)
+            {
+                HandFullText.text = "Your Hand Full!!" + player.PlayerTake.Count + "/" + player.maxTrash;
+                HandFullText.gameObject.SetActive(true);
+                HandFullText.enabled = true;
+                handFullMessageUntil = Time.time + 2f;
+            }
+            else
+            {
+                Debug.LogWarning("Hand Full Text belum di-assign pada TrashPickUp.", this);
+            }
+
             Debug.Log("Inventory penuh, sampah tidak bisa diambil.");
+
             return;
         }
 
@@ -75,8 +102,10 @@ public class TrashPickUp : MonoBehaviour
         if (trashFull != null && trash != null)
         {
             trashFull.sprite = trash;
-            BagIndikator.SetActive(false);
+            if (BagIndikator != null)
+            {
+                BagIndikator.SetActive(false);
+            }
         }
     }
 }
-

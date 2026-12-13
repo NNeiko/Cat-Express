@@ -17,13 +17,25 @@ public class PlayerBounce : MonoBehaviour
     public float shakeMagnitude = 0.1f;
     public float hitStopDuration = 0.08f;
 
+    [Header("Invulnerability")]
+    [Min(0f)] public float invulnerabilityDuration = 1.5f;
+    [Range(0f, 1f)] public float invulnerabilityOpacity = 0.5f;
+
     private Coroutine hitStopCoroutine;
+    private Coroutine invulnerabilityCoroutine;
+    private SpriteRenderer[] spriteRenderers;
+    private float[] originalAlphas;
+    private bool isInvulnerable;
     private float previousTimeScale;
 
     void Awake()
     {
         rb2d = GetComponent<Rigidbody2D>();
         currentHeart = maxHeart;
+        spriteRenderers = GetComponentsInChildren<SpriteRenderer>(true);
+        originalAlphas = new float[spriteRenderers.Length];
+        for (int i = 0; i < spriteRenderers.Length; i++)
+            originalAlphas[i] = spriteRenderers[i].color.a;
     }
 
     void Update()
@@ -44,19 +56,20 @@ public class PlayerBounce : MonoBehaviour
         {
             Vector2 bounceDirection = Vector2.Reflect(lastVelocity.normalized, normal);
             velocityAfterHit = bounceDirection * Mathf.Max(lastVelocity.magnitude, bounceForce);
-            DamageHit(1);
-            
-        FlashEffect effect = GetComponentInChildren<FlashEffect>();
-        if (effect != null)
-            effect.Flash();
-        else
-            Debug.LogWarning("PlayerBounce tidak menemukan FlashEffect pada Player atau child-nya.", this);
+            if (DamageHit(1))
+            {
+                FlashEffect effect = GetComponentInChildren<FlashEffect>();
+                if (effect != null)
+                    effect.Flash();
+                else
+                    Debug.LogWarning("PlayerBounce tidak menemukan FlashEffect pada Player atau child-nya.", this);
 
-        if (CameraShake.Instance != null)
-            CameraShake.Instance.Shake(shakeDuration, shakeMagnitude);
+                if (CameraShake.Instance != null)
+                    CameraShake.Instance.Shake(shakeDuration, shakeMagnitude);
 
-        if (hitStopCoroutine == null)
-            hitStopCoroutine = StartCoroutine(HitStop(velocityAfterHit));
+                if (hitStopCoroutine == null)
+                    hitStopCoroutine = StartCoroutine(HitStop(velocityAfterHit));
+            }
         }
 
     }
@@ -76,16 +89,53 @@ public class PlayerBounce : MonoBehaviour
 
     private void OnDisable()
     {
-        if (hitStopCoroutine == null)
-            return;
+        if (hitStopCoroutine != null)
+        {
+            StopCoroutine(hitStopCoroutine);
+            hitStopCoroutine = null;
+            Time.timeScale = previousTimeScale;
+        }
 
-        StopCoroutine(hitStopCoroutine);
-        hitStopCoroutine = null;
-        Time.timeScale = previousTimeScale;
+        if (invulnerabilityCoroutine != null)
+        {
+            StopCoroutine(invulnerabilityCoroutine);
+            invulnerabilityCoroutine = null;
+        }
+
+        SetInvulnerabilityOpacity(false);
+        isInvulnerable = false;
     }
 
-    public void DamageHit(int damage)
+    public bool DamageHit(int damage)
     {
+        if (damage <= 0 || isInvulnerable)
+            return false;
+
         currentHeart -= damage;
+        isInvulnerable = true;
+        SetInvulnerabilityOpacity(true);
+        invulnerabilityCoroutine = StartCoroutine(ResetInvulnerability());
+        return true;
+    }
+
+    private IEnumerator ResetInvulnerability()
+    {
+        yield return new WaitForSeconds(invulnerabilityDuration);
+        SetInvulnerabilityOpacity(false);
+        isInvulnerable = false;
+        invulnerabilityCoroutine = null;
+    }
+
+    private void SetInvulnerabilityOpacity(bool enabled)
+    {
+        for (int i = 0; i < spriteRenderers.Length; i++)
+        {
+            if (spriteRenderers[i] == null)
+                continue;
+
+            Color color = spriteRenderers[i].color;
+            color.a = enabled ? originalAlphas[i] * invulnerabilityOpacity : originalAlphas[i];
+            spriteRenderers[i].color = color;
+        }
     }
 }

@@ -36,6 +36,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Sprite FullSpriteStar;
     [SerializeField] private Sprite EmptySpriteStar;
 
+
     private bool isGameEnded = false;
 
     private void Awake()

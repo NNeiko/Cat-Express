@@ -659,7 +659,7 @@ GameObject:
   - component: {fileID: 6238151710321239081}
   - component: {fileID: 7385421550454905009}
   m_Layer: 5
-  m_Name: LevelBtn
+  m_Name: MainMenuBtn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -791,7 +791,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac46612bcb4657baa90bac475371eafc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneManager
-  SceneName: Level
+  SceneName: MainMenu
 --- !u!1 &6958384664409855756
 GameObject:
   m_ObjectHideFlags: 0
@@ -1113,8 +1113,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4280567677
+  m_fontColor: {r: 0.49019608, g: 0.2784314, b: 0.14117648, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1242,7 +1242,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: LEVEL
+  m_text: MENU
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4d44ccb87983c27319b61d63d5202fda, type: 2}
   m_sharedMaterial: {fileID: 2096878645634403457, guid: 4d44ccb87983c27319b61d63d5202fda, type: 2}
