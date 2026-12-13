@@ -157,6 +157,8 @@ MonoBehaviour:
   grdDetector: {fileID: 4835283509692960255}
   grdDetectorrad: 100
   PlayerTake: []
+  carryCountText: {fileID: 0}
+  carryReset: 0
   maxTrash: 3
   dropZone: {fileID: 0}
   staminaRecoveryRate: 100
@@ -180,6 +182,8 @@ MonoBehaviour:
   shakeDuration: 0.1
   shakeMagnitude: 0.1
   hitStopDuration: 0.08
+  invulnerabilityDuration: 1.5
+  invulnerabilityOpacity: 0.5
 --- !u!114 &2134783795236993118
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -416,7 +420,7 @@ SpriteRenderer:
   m_SortingOrder: 1
   m_MaskInteraction: 1
   m_Sprite: {fileID: -7268135333770365264, guid: 23aa10e39b45555c780de42d86b4379e, type: 3}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.2784314}
+  m_Color: {r: 0.109692074, g: 0.12032474, b: 0.16037738, a: 0.54509807}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

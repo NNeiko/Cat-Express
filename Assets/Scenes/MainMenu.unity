@@ -64207,7 +64207,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransisi
   transitionAnim: {fileID: 1172562976}
-  transitionTime: 1
+  transitionTime: 1.5
 --- !u!114 &245145014
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67622,7 +67622,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransisi
   transitionAnim: {fileID: 1172562976}
-  transitionTime: 1
+  transitionTime: 1.5
 --- !u!114 &732620423
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121324,7 +121324,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransisi
   transitionAnim: {fileID: 1172562976}
-  transitionTime: 1
+  transitionTime: 1.5
 --- !u!114 &930201561
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -128416,7 +128416,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransisi
   transitionAnim: {fileID: 1172562976}
-  transitionTime: 1
+  transitionTime: 1.5
 --- !u!114 &1854851137
 MonoBehaviour:
   m_ObjectHideFlags: 0
