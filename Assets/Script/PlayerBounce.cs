@@ -64,6 +64,13 @@ public class PlayerBounce : MonoBehaviour
             return;
 
         bool fallDamageApplied = TryApplyFallDamage(collision);
+        if (fallDamageApplied)
+        {
+            Vector2 bounceVelocity = new Vector2(
+                lastVelocity.x,
+                Mathf.Max(Mathf.Abs(collision.relativeVelocity.y), bounceForce));
+            PlayDamageEffects(bounceVelocity);
+        }
 
         if (!collision.gameObject.CompareTag("Wall"))
             return;
@@ -78,26 +85,26 @@ public class PlayerBounce : MonoBehaviour
             velocityAfterHit = bounceDirection * Mathf.Max(lastVelocity.magnitude, bounceForce);
             wallDamageApplied = DamageHit(1);
             if (wallDamageApplied)
-            {
-                FlashEffect effect = GetComponentInChildren<FlashEffect>();
-                if (effect != null)
-                    effect.Flash();
-                else
-                    Debug.LogWarning("PlayerBounce tidak menemukan FlashEffect pada Player atau child-nya.", this);
-
-                if (CameraShake.Instance != null)
-                    CameraShake.Instance.Shake(shakeDuration, shakeMagnitude);
-
-                if (hitStopCoroutine == null)
-                    hitStopCoroutine = StartCoroutine(HitStop(velocityAfterHit));
-            }
-
-            if (wallDamageApplied)
-            {
-                TryPlayHitSound();
-            }
+                PlayDamageEffects(velocityAfterHit);
         }
 
+    }
+
+    private void PlayDamageEffects(Vector2 velocityAfterHit)
+    {
+        FlashEffect effect = GetComponentInChildren<FlashEffect>();
+        if (effect != null)
+            effect.Flash();
+        else
+            Debug.LogWarning("PlayerBounce tidak menemukan FlashEffect pada Player atau child-nya.", this);
+
+        if (CameraShake.Instance != null)
+            CameraShake.Instance.Shake(shakeDuration, shakeMagnitude);
+
+        if (hitStopCoroutine == null)
+            hitStopCoroutine = StartCoroutine(HitStop(velocityAfterHit));
+
+        TryPlayHitSound();
     }
 
     private bool TryApplyFallDamage(Collision2D collision)
@@ -109,12 +116,7 @@ public class PlayerBounce : MonoBehaviour
         {
             if (collision.GetContact(i).normal.y > 0.5f)
             {
-                bool damageApplied = DamageHit(1);
-                if (damageApplied)
-                {
-                    TryPlayHitSound();
-                }
-                return damageApplied;
+                return DamageHit(1);
             }
         }
 
