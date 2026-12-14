@@ -18,6 +18,8 @@ public class TrashPickUp : MonoBehaviour
     public Sprite trash;
     public GameObject BagIndikator;
 
+
+
     private bool isPickedUp;
     private static float handFullMessageUntil;
 
@@ -94,6 +96,8 @@ public class TrashPickUp : MonoBehaviour
 
         isPickedUp = true;
         Debug.Log("Trash Picked Up");
+
+
     }
 
     // Ubah tampilan sampah jadi kosong.

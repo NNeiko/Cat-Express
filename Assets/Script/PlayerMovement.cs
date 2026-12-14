@@ -33,7 +33,13 @@ public class PlayerMovement : MonoBehaviour
     [Header("Stamina")]
     //public float maxStamina = 100f;
     //public float currentStamina;
-    public float staminaRecoveryRate;
+    //public float staminaRecoveryRate;
+
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip pickSound;
+    public AudioClip flySound;
+    [SerializeField] private AudioSource flyAudioSource;
 
     [Header("UI")]
     public TextMeshProUGUI trashCountText;
@@ -45,6 +51,10 @@ public class PlayerMovement : MonoBehaviour
     {
         rb2d = GetComponent<Rigidbody2D>();
         rb2d.interpolation = RigidbodyInterpolation2D.Interpolate;
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+        }
         //currentStamina = maxStamina;
         UpdateUI();
     }
@@ -124,6 +134,14 @@ public class PlayerMovement : MonoBehaviour
     void Fly()
     {
         liftInput = Input.GetKey(KeyCode.Space);
+
+        if (Input.GetKeyDown(KeyCode.Space) && audioSource != null && flySound != null)
+        {
+            AudioSource selectedFlyAudioSource = flyAudioSource != null ? flyAudioSource : audioSource;
+            selectedFlyAudioSource.Stop();
+            selectedFlyAudioSource.clip = flySound;
+            selectedFlyAudioSource.Play();
+        }
     }
     
     public void OnTriggerEnter2D(Collider2D other)
@@ -141,8 +159,18 @@ public class PlayerMovement : MonoBehaviour
 
     public void AddTrash(GameObject trash)
     {
+        if (trash == null || PlayerTake.Contains(trash))
+        {
+            return;
+        }
+
         PlayerTake.Add(trash);
         UpdateCarryCountUI();
+        
+        if (audioSource != null && pickSound != null)
+        {
+            audioSource.PlayOneShot(pickSound);
+        }
         //carry trash kembali ke 0 ketika sampah masuk di truk
         //Debug.Log("PlayerTake.Count: " + PlayerTake.Count + ", maxTrash: " + maxTrash);
     }

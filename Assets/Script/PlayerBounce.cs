@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-// PlayerBounce: mengatur nyawa dan pantulan saat player menabrak dinding.
+// PlayerBounce: mengatur nyawa, damage saat mendarat, dan pantulan saat menabrak dinding.
 public class PlayerBounce : MonoBehaviour
 {
     public int maxHeart = 5;
@@ -12,6 +12,9 @@ public class PlayerBounce : MonoBehaviour
     public float bounceForce = 5f;
     private Vector2 lastVelocity;
 
+    [Header("Fall Damage")]
+    [Min(0f)] public float fallDamageVelocity = 7f;
+
     [Header("Juice Settings")]
     public float shakeDuration = 0.1f;
     public float shakeMagnitude = 0.1f;
@@ -21,12 +24,17 @@ public class PlayerBounce : MonoBehaviour
     [Min(0f)] public float invulnerabilityDuration = 1.5f;
     [Range(0f, 1f)] public float invulnerabilityOpacity = 0.5f;
 
+    [Header("Audio")]
+    public AudioSource audioSource;
+    public AudioClip hitSound;
+
     private Coroutine hitStopCoroutine;
     private Coroutine invulnerabilityCoroutine;
     private SpriteRenderer[] spriteRenderers;
     private float[] originalAlphas;
     private bool isInvulnerable;
     private float previousTimeScale;
+    private float hitSoundCooldownUntil;
 
     void Awake()
     {
@@ -36,6 +44,12 @@ public class PlayerBounce : MonoBehaviour
         originalAlphas = new float[spriteRenderers.Length];
         for (int i = 0; i < spriteRenderers.Length; i++)
             originalAlphas[i] = spriteRenderers[i].color.a;
+
+                // Mengambil komponen AudioSource secara otomatis jika belum diisi di Inspector
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+        }
     }
 
     void Update()
@@ -46,17 +60,24 @@ public class PlayerBounce : MonoBehaviour
     // Saat nabrak wall, pantulkan dan kurangi nyawa.
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (!collision.gameObject.CompareTag("Wall") || collision.contactCount == 0)
+        if (collision.contactCount == 0)
+            return;
+
+        bool fallDamageApplied = TryApplyFallDamage(collision);
+
+        if (!collision.gameObject.CompareTag("Wall"))
             return;
 
         Vector2 normal = collision.GetContact(0).normal;
         Vector2 velocityAfterHit = lastVelocity;
+        bool wallDamageApplied = false;
 
         if (Mathf.Abs(normal.x) > 0.5f || normal.y < -0.5f)
         {
             Vector2 bounceDirection = Vector2.Reflect(lastVelocity.normalized, normal);
             velocityAfterHit = bounceDirection * Mathf.Max(lastVelocity.magnitude, bounceForce);
-            if (DamageHit(1))
+            wallDamageApplied = DamageHit(1);
+            if (wallDamageApplied)
             {
                 FlashEffect effect = GetComponentInChildren<FlashEffect>();
                 if (effect != null)
@@ -70,8 +91,46 @@ public class PlayerBounce : MonoBehaviour
                 if (hitStopCoroutine == null)
                     hitStopCoroutine = StartCoroutine(HitStop(velocityAfterHit));
             }
+
+            if (wallDamageApplied)
+            {
+                TryPlayHitSound();
+            }
         }
 
+    }
+
+    private bool TryApplyFallDamage(Collision2D collision)
+    {
+        if (Mathf.Abs(collision.relativeVelocity.y) < fallDamageVelocity)
+            return false;
+
+        for (int i = 0; i < collision.contactCount; i++)
+        {
+            if (collision.GetContact(i).normal.y > 0.5f)
+            {
+                bool damageApplied = DamageHit(1);
+                if (damageApplied)
+                {
+                    TryPlayHitSound();
+                }
+                return damageApplied;
+            }
+        }
+
+        return false;
+    }
+
+    private void TryPlayHitSound()
+    {
+        if (Time.time < hitSoundCooldownUntil)
+            return;
+
+        if (audioSource != null && hitSound != null)
+        {
+            audioSource.PlayOneShot(hitSound);
+            hitSoundCooldownUntil = Time.time + 0.1f;
+        }
     }
 
     private IEnumerator HitStop(Vector2 velocityAfterHit)
